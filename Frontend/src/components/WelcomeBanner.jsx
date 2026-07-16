@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { PlayCircle, BarChart3, Quote, Sparkles } from 'lucide-react'
-import { student, motivationalQuotes, getNextExamDate } from '../data/dashboardData.js'
+import {motivationalQuotes, getNextExamDate } from '../data/dashboardData.js'
 
 function getRemaining(target) {
   const diff = Math.max(0, target.getTime() - Date.now())
@@ -11,7 +11,7 @@ function getRemaining(target) {
   return { days, hours, mins, secs }
 }
 
-export default function WelcomeBanner() {
+export default function WelcomeBanner({ student }) {
   const [target] = useState(() => getNextExamDate())
   const [time, setTime] = useState(() => getRemaining(target))
   // Pick a quote once per mount so it feels fresh without re-rendering churn.
@@ -41,7 +41,7 @@ export default function WelcomeBanner() {
           <Sparkles size={14} /> Ready to learn today
         </span>
         <h1 className="welcome__title">
-          Welcome back, <span className="welcome__name">{student.firstName}</span> 👋
+          Welcome back, <span className="welcome__name">{student?.username}</span> 👋
         </h1>
         <p className="welcome__quote">
           <Quote size={16} className="welcome__quote-icon" />

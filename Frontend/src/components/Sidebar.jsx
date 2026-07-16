@@ -16,7 +16,7 @@ import {
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/exams', label: 'Available Exams', icon: BookOpenCheck },
+  { to: '/availableexams', label: 'Available Exams', icon: BookOpenCheck },
   { to: '/my-exams', label: 'My Exams', icon: ClipboardList },
   { to: '/results', label: 'Results', icon: BarChart3 },
   { to: '/analytics', label: 'Analytics', icon: LineChart },

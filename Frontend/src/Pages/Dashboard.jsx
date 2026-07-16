@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Sidebar from '../components/Sidebar.jsx'
 import Navbar from '../components/Navbar.jsx'
 import WelcomeBanner from '../components/WelcomeBanner.jsx'
@@ -17,13 +17,40 @@ import '../styles/dashboard.css';
 
 export default function Dashboard() {
   const [collapsed, setCollapsed] = useState(false)
+  const [student, setStudent] = useState(null)
   const [notifications, setNotifications] = useState(initialNotifications)
 
-  const markRead = (id) =>
-    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
-  const markAllRead = () =>
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+  const markRead = (id) => setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)))
+  const markAllRead = () => setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
 
+  async function getProfile() {
+    const token = localStorage.getItem("token")
+
+    const response = await fetch(
+      "http://localhost:8080/api/users/profile",
+      {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      }
+    )
+
+    const data = await response.json()
+
+    setStudent(data)
+  }
+  useEffect(() => {
+    getProfile()
+  }, [])
+  useEffect(() => {
+  if (!sessionStorage.getItem("dashboardAlertShown")) {
+    alert(
+      "🚧 ExamSphere AI is currently under development.\n\nThe dashboard statistics and analytics currently contain dummy data for demonstration purposes.\n\nPlease navigate to 'Available Exams' to explore the working features of the project."
+    );
+
+    sessionStorage.setItem("dashboardAlertShown", "true");
+  }
+  }, []);
   return (
     <div className={`app-shell ${collapsed ? 'app-shell--collapsed' : ''}`}>
       {/* Ambient animated background — floating gradients + particles */}
@@ -42,6 +69,7 @@ export default function Dashboard() {
 
       <div className="app-main">
         <Navbar
+          student={student}
           onMenuClick={() => setCollapsed((c) => !c)}
           notifications={notifications}
           onMarkAllRead={markAllRead}
@@ -49,7 +77,7 @@ export default function Dashboard() {
         />
 
         <main className="dashboard-content">
-          <WelcomeBanner />
+          <WelcomeBanner student={student} />
 
           <div className="stats-grid">
             {stats.map((stat, i) => (

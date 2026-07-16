@@ -1,0 +1,452 @@
+/* =========================================================================
+   ResultPage.css
+   Shares the same design tokens as ExamPage.css / Dashboard / Landing Page:
+   deep space background, purple/blue/cyan accents, glassmorphism cards.
+   ========================================================================= */
+
+:root {
+  --rp-bg-0: #08050f;
+  --rp-bg-1: #0e0a1c;
+  --rp-purple: #8b5cf6;
+  --rp-purple-soft: #a78bfa;
+  --rp-blue: #3b82f6;
+  --rp-cyan: #22d3ee;
+  --rp-green: #34d399;
+  --rp-amber: #fbbf24;
+  --rp-red: #f43f5e;
+  --rp-orange: #fb923c;
+
+  --rp-text-primary: #f1f5f9;
+  --rp-text-secondary: #9aa3b8;
+  --rp-text-muted: #6b7280;
+
+  --rp-glass-bg: rgba(255, 255, 255, 0.045);
+  --rp-glass-bg-strong: rgba(255, 255, 255, 0.07);
+  --rp-glass-border: rgba(255, 255, 255, 0.1);
+  --rp-glass-border-strong: rgba(255, 255, 255, 0.16);
+
+  --rp-radius-lg: 24px;
+  --rp-radius-md: 16px;
+  --rp-radius-sm: 10px;
+
+  --rp-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --rp-gradient-accent: linear-gradient(135deg, var(--rp-purple) 0%, var(--rp-blue) 55%, var(--rp-cyan) 100%);
+}
+
+.rp-page * {
+  box-sizing: border-box;
+}
+
+.rp-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(ellipse at top, var(--rp-bg-1) 0%, var(--rp-bg-0) 60%);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--rp-text-primary);
+  overflow-x: hidden;
+  padding: 48px 24px 64px;
+}
+
+/* -------------------------------------------------------------------------
+   Ambient background: floating gradient blobs
+------------------------------------------------------------------------- */
+.rp-ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rp-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.32;
+  animation: rp-float 20s ease-in-out infinite;
+}
+
+.rp-blob--purple {
+  width: 460px;
+  height: 460px;
+  background: var(--rp-purple);
+  top: -140px;
+  left: -80px;
+  animation-duration: 22s;
+}
+
+.rp-blob--blue {
+  width: 420px;
+  height: 420px;
+  background: var(--rp-blue);
+  bottom: -160px;
+  right: -100px;
+  animation-duration: 26s;
+  animation-delay: 2s;
+}
+
+.rp-blob--cyan {
+  width: 300px;
+  height: 300px;
+  background: var(--rp-cyan);
+  top: 45%;
+  left: 55%;
+  opacity: 0.2;
+  animation-duration: 24s;
+  animation-delay: 4s;
+}
+
+@keyframes rp-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(36px, -28px) scale(1.07); }
+  66% { transform: translate(-26px, 22px) scale(0.96); }
+}
+
+/* -------------------------------------------------------------------------
+   Shell
+------------------------------------------------------------------------- */
+.rp-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* -------------------------------------------------------------------------
+   Hero card
+------------------------------------------------------------------------- */
+.rp-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 32px 40px;
+  border-radius: var(--rp-radius-lg);
+  background: var(--rp-glass-bg);
+  border: 1px solid var(--rp-glass-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--rp-shadow-card);
+  animation: rp-fade-in 0.45s ease;
+}
+
+@keyframes rp-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rp-hero__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  color: #fff;
+  margin-bottom: 20px;
+  animation: rp-icon-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rp-icon-pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.rp-hero__icon--excellent { background: linear-gradient(135deg, var(--rp-cyan), var(--rp-green)); box-shadow: 0 8px 28px rgba(34, 211, 238, 0.4); }
+.rp-hero__icon--great { background: var(--rp-gradient-accent); box-shadow: 0 8px 28px rgba(139, 92, 246, 0.4); }
+.rp-hero__icon--good { background: linear-gradient(135deg, var(--rp-blue), var(--rp-amber)); box-shadow: 0 8px 28px rgba(251, 191, 36, 0.3); }
+.rp-hero__icon--low { background: linear-gradient(135deg, var(--rp-red), var(--rp-orange)); box-shadow: 0 8px 28px rgba(244, 63, 94, 0.35); }
+
+.rp-hero__title {
+  margin: 0 0 8px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rp-hero__subtitle {
+  margin: 0;
+  max-width: 420px;
+  color: var(--rp-text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.rp-hero__ring-wrap {
+  margin: 32px 0 20px;
+}
+
+.rp-performance-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--rp-glass-border);
+  background: var(--rp-glass-bg-strong);
+}
+
+.rp-performance-badge--excellent { color: var(--rp-cyan); border-color: rgba(34, 211, 238, 0.4); }
+.rp-performance-badge--great { color: var(--rp-purple-soft); border-color: rgba(139, 92, 246, 0.4); }
+.rp-performance-badge--good { color: var(--rp-amber); border-color: rgba(251, 191, 36, 0.4); }
+.rp-performance-badge--low { color: #fb7185; border-color: rgba(244, 63, 94, 0.4); }
+
+/* -------------------------------------------------------------------------
+   Circular progress ring
+------------------------------------------------------------------------- */
+.rp-ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.rp-ring__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.rp-ring__track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.rp-ring__fill {
+  transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+  stroke: var(--rp-purple);
+}
+
+.rp-ring--excellent .rp-ring__fill { stroke: var(--rp-cyan); filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.5)); }
+.rp-ring--great .rp-ring__fill { stroke: var(--rp-purple); filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.5)); }
+.rp-ring--good .rp-ring__fill { stroke: var(--rp-amber); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.4)); }
+.rp-ring--low .rp-ring__fill { stroke: var(--rp-red); filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.45)); }
+
+.rp-ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.rp-ring__value {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--rp-text-primary);
+}
+
+.rp-ring__label {
+  font-size: 0.78rem;
+  color: var(--rp-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Statistics section
+------------------------------------------------------------------------- */
+.rp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.rp-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--rp-radius-md);
+  background: var(--rp-glass-bg);
+  border: 1px solid var(--rp-glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--rp-shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.rp-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rp-glass-border-strong);
+}
+
+.rp-stat-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rp-radius-sm);
+  flex-shrink: 0;
+}
+
+.rp-stat-card__icon--purple { background: rgba(139, 92, 246, 0.14); color: var(--rp-purple-soft); }
+.rp-stat-card__icon--blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; }
+.rp-stat-card__icon--cyan { background: rgba(34, 211, 238, 0.14); color: var(--rp-cyan); }
+
+.rp-stat-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rp-stat-card__value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--rp-text-primary);
+  white-space: nowrap;
+}
+
+.rp-stat-card__label {
+  font-size: 0.75rem;
+  color: var(--rp-text-muted);
+  margin-top: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Progress bar card
+------------------------------------------------------------------------- */
+.rp-progress-card {
+  padding: 22px 26px;
+  border-radius: var(--rp-radius-md);
+  background: var(--rp-glass-bg);
+  border: 1px solid var(--rp-glass-border);
+}
+
+.rp-progress-card__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--rp-text-secondary);
+  margin-bottom: 12px;
+}
+
+.rp-progress-card__track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.rp-progress-card__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rp-gradient-accent);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------
+   Action buttons
+------------------------------------------------------------------------- */
+.rp-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.rp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 26px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: var(--rp-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.rp-btn:active {
+  transform: scale(0.97);
+}
+
+.rp-btn--ghost {
+  background: var(--rp-glass-bg);
+  border-color: var(--rp-glass-border);
+  color: var(--rp-text-secondary);
+}
+
+.rp-btn--ghost:hover {
+  border-color: var(--rp-glass-border-strong);
+  color: var(--rp-text-primary);
+  transform: translateY(-1px);
+}
+
+.rp-btn--primary {
+  background: var(--rp-gradient-accent);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+.rp-btn--primary:hover {
+  box-shadow: 0 8px 26px rgba(59, 130, 246, 0.45);
+  transform: translateY(-1px);
+}
+
+/* -------------------------------------------------------------------------
+   Responsive
+------------------------------------------------------------------------- */
+@media (max-width: 720px) {
+  .rp-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .rp-page {
+    padding: 32px 16px 48px;
+  }
+
+  .rp-hero {
+    padding: 36px 20px 32px;
+  }
+
+  .rp-hero__title {
+    font-size: 1.5rem;
+  }
+
+  .rp-ring {
+    width: 160px;
+    height: 160px;
+  }
+
+  .rp-ring__value {
+    font-size: 1.9rem;
+  }
+
+  .rp-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-actions {
+    flex-direction: column;
+  }
+
+  .rp-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-blob,
+  .rp-hero,
+  .rp-hero__icon {
+    animation: none !important;
+  }
+
+  .rp-ring__fill,
+  .rp-progress-card__fill {
+    transition: none !important;
+  }
+}

@@ -21,7 +21,7 @@ function getGreeting() {
   return { text: 'Good evening', Icon: Moon }
 }
 
-export default function Navbar({ onMenuClick, notifications, onMarkAllRead, onMarkRead }) {
+export default function Navbar({student, onMenuClick, notifications, onMarkAllRead, onMarkRead }) {
   const [showNotif, setShowNotif] = useState(false)
   const [showProfile, setShowProfile] = useState(false)
   const notifRef = useRef(null)
@@ -55,7 +55,7 @@ export default function Navbar({ onMenuClick, notifications, onMarkAllRead, onMa
         <div className="navbar__greeting">
           <div className="navbar__greeting-row">
             <GreetIcon size={16} className="navbar__greeting-icon" />
-            <span>{greeting}, {student.firstName}</span>
+            <span>{greeting}, {student?.username}</span>
           </div>
           <span className="navbar__date">{today}</span>
         </div>
@@ -114,8 +114,12 @@ export default function Navbar({ onMenuClick, notifications, onMarkAllRead, onMa
             className="navbar__profile-btn"
             onClick={() => setShowProfile((s) => !s)}
           >
-            <img src={student.avatar} alt={student.name} className="navbar__avatar" />
-            <span className="navbar__profile-name">{student.firstName}</span>
+            <img
+              src="https://ui-avatars.com/api/?name=User"
+              alt="Profile"
+              className="navbar__avatar"
+            />
+            <span className="navbar__profile-name">{student?.username}</span>
             <ChevronDown size={16} className="navbar__chevron" />
           </button>
 
@@ -124,8 +128,8 @@ export default function Navbar({ onMenuClick, notifications, onMarkAllRead, onMa
               <div className="dropdown__profile-head">
                 <img src={student.avatar} alt={student.name} />
                 <div>
-                  <strong>{student.name}</strong>
-                  <span>{student.email}</span>
+                  <strong>{student?.username}</strong>
+                  <span>{student?.email}</span>
                 </div>
               </div>
               <div className="dropdown__menu">

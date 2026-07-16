@@ -1,6 +1,10 @@
 import ThreeBackground from "./Pages/LandingPage";
 import {createBrowserRouter, RouterProvider } from 'react-router-dom'
 import Dashboard from "./Pages/Dashboard"
+import ExamPage from "./Pages/ExamPage";
+import AvailableExams from "./Pages/AvailableExams";
+import ResultPage from "./Pages/ResultPage";
+import LoadingScreen from "./Pages/LoadingScreen";
 
 const router = createBrowserRouter([
     {
@@ -10,6 +14,22 @@ const router = createBrowserRouter([
     {
         path: '/dashboard',
         element: <Dashboard />
+    },
+    {
+    path: '/exam/:subject',
+    element: <ExamPage />
+    },
+    {
+        path: '/availableexams',
+        element: <AvailableExams />
+    },
+    {
+    path: '/result',
+    element: <ResultPage />
+    },
+    {
+    path: '/loadingscreen',
+    element: <LoadingScreen />
     }
 
 ]);
@@ -17,7 +37,7 @@ const router = createBrowserRouter([
 function App() {
     return (
         <>
-            {/* <ThreeBackground /> */}
+
             <RouterProvider router={router} />
         </>
     );

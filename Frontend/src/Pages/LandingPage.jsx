@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import * as THREE from "three";
 import circleTexture from '../assests/CIRCLE.png';
-import './LandingPage.css';
 import { div } from "three/src/nodes/math/OperatorNode.js";
 import { useNavigate } from "react-router-dom";
 import Dashboard from "./Dashboard";
+import '../styles/LandingPage.css';
 
 export default function ThreeBackground() {
     const canvasRef = useRef();

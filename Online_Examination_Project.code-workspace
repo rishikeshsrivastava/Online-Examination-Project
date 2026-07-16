@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "Online_Examination_Project",
+			"path": "."
+		}
+	],
+	"settings": {
+		"java.configuration.updateBuildConfiguration": "interactive"
+	}
+}
